@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import type { ConflictField, FieldSelection } from '@/types';
+
+const CODE_FONT_SIZE = 11;
+const PROSE_FONT_SIZE = 13;
 
 interface FieldConflictProps {
   field: ConflictField;
@@ -7,7 +10,7 @@ interface FieldConflictProps {
   onSelect: (side: FieldSelection) => void;
 }
 
-export function FieldConflict({ field, selected, onSelect }: FieldConflictProps) {
+export function FieldConflict({ field, selected, onSelect }: FieldConflictProps): ReactElement {
   return (
     <div>
       <div className="text-[12px] font-semibold mb-2 text-text-secondary tracking-wide">
@@ -47,7 +50,7 @@ interface FieldOptionProps {
   onSelect: () => void;
 }
 
-function FieldOption({ side, label, value, isCode, isUrl, selected, onSelect }: FieldOptionProps) {
+function FieldOption({ side, label, value, isCode, isUrl, selected, onSelect }: FieldOptionProps): ReactElement {
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -92,7 +95,7 @@ function FieldOption({ side, label, value, isCode, isUrl, selected, onSelect }: 
         style={{
           background: selected ? '#faf9ff' : '#ffffff',
           fontFamily: isCode ? "'DM Mono', monospace" : 'inherit',
-          fontSize: isCode ? 11 : 13,
+          fontSize: isCode ? CODE_FONT_SIZE : PROSE_FONT_SIZE,
           wordBreak: 'break-all',
         }}
       >

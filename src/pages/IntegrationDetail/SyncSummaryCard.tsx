@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import type { Integration } from '@/types';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { formatDate } from '@/lib/utils';
@@ -6,7 +7,7 @@ interface SyncSummaryCardProps {
   integration: Integration;
 }
 
-export function SyncSummaryCard({ integration }: SyncSummaryCardProps) {
+export function SyncSummaryCard({ integration }: SyncSummaryCardProps): ReactElement {
   const rows = [
     { label: 'Integration Name', value: integration.name },
     { label: 'Current Status', value: <StatusBadge status={integration.status} size="sm" /> },

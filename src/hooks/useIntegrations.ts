@@ -9,10 +9,10 @@ interface IntegrationsContextValue {
 
 export const IntegrationsContext = createContext<IntegrationsContextValue | null>(null);
 
-export function useIntegrationsState() {
+export function useIntegrationsState(): IntegrationsContextValue {
   const [integrations, setIntegrations] = useState<Integration[]>(INTEGRATIONS);
 
-  function updateIntegrationStatus(id: string, updates: Partial<Integration>) {
+  function updateIntegrationStatus(id: string, updates: Partial<Integration>): void {
     setIntegrations(prev =>
       prev.map(i => (i.id === id ? { ...i, ...updates } : i)),
     );

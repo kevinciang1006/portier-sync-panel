@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import type { SyncChange, ChangeType } from '@/types';
 
 interface ChangeItemProps {
@@ -12,7 +13,7 @@ const CHANGE_TYPE_STYLE: Record<ChangeType, { bg: string; color: string; border:
   DELETE: { bg: 'bg-error-bg',   color: 'text-error',   border: 'border-error-border',   label: 'DELETE' },
 };
 
-export function ChangeItem({ change, selected, onToggle }: ChangeItemProps) {
+export function ChangeItem({ change, selected, onToggle }: ChangeItemProps): ReactElement {
   const typeCfg = CHANGE_TYPE_STYLE[change.change_type] ?? CHANGE_TYPE_STYLE.UPDATE;
 
   return (

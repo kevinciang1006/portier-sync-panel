@@ -1,9 +1,10 @@
+import type { ReactElement } from 'react';
 interface ErrorBannerProps {
   status: number;
   message: string;
 }
 
-export function ErrorBanner({ status, message }: ErrorBannerProps) {
+export function ErrorBanner({ status, message }: ErrorBannerProps): ReactElement {
   const is4xx = status >= 400 && status < 500;
   const is500 = status === 500;
   const is502 = status === 502;

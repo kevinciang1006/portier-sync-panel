@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import type { Integration, IntegrationStatus } from '@/types';
@@ -6,7 +7,7 @@ interface SidebarProps {
   integrations: Integration[];
 }
 
-export function Sidebar({ integrations }: SidebarProps) {
+export function Sidebar({ integrations }: SidebarProps): ReactElement {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -75,7 +76,7 @@ interface SidebarItemProps {
   badgeColor?: string;
 }
 
-function SidebarItem({ label, icon, iconColor, active, onClick, status, badge, badgeColor }: SidebarItemProps) {
+function SidebarItem({ label, icon, iconColor, active, onClick, status, badge, badgeColor }: SidebarItemProps): ReactElement {
   const showDot = status && status !== 'synced';
   const dotColor = status === 'syncing' ? '#2563eb' : status === 'conflict' ? '#d97706' : '#dc2626';
 

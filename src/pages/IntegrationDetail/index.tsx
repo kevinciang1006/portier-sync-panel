@@ -1,5 +1,5 @@
+import type { ReactElement } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { toast } from 'sonner';
 import { Database, Clock, RefreshCw, ArrowLeft } from 'lucide-react';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
@@ -9,16 +9,16 @@ import { StatCard } from '@/components/shared/StatCard';
 import { ErrorBanner } from '@/components/shared/ErrorBanner';
 import { SyncSummaryCard } from './SyncSummaryCard';
 import { QuickActions } from './QuickActions';
-import { useSync } from '@/hooks/useSync';
+import { SyncProgressBanner } from './SyncProgressBanner';
+import { useSyncNow } from '@/hooks/useSyncNow';
 import { useIntegrations } from '@/hooks/useIntegrations';
 import { SyncApiError } from '@/api/sync';
-import type { SyncApprovalResponse } from '@/types';
 
-export default function IntegrationDetail() {
+export default function IntegrationDetail(): ReactElement {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { integrations } = useIntegrations();
-  const sync = useSync();
+  const sync = useSyncNow(id ?? '');
 
   const integration = integrations.find(i => i.id === id);
 
@@ -34,48 +34,6 @@ export default function IntegrationDetail() {
   const isConflict = integration.status === 'conflict';
   const isError = integration.status === 'error';
   const isSyncing = integration.status === 'syncing' || sync.isPending;
-
-  function getMockApprovalData(): SyncApprovalResponse {
-    return {
-      code: 'SUCCESS',
-      message: 'successfully retrieve the data (mock)',
-      data: {
-        sync_approval: {
-          application_name: integration!.name,
-          changes: [
-            { id: 'change_001', field_name: 'user.email', change_type: 'UPDATE', current_value: 'evan.temp@company.com', new_value: 'evan@company.com' },
-            { id: 'change_002', field_name: 'user.name', change_type: 'UPDATE', current_value: 'Evan T.', new_value: 'Evan Turner' },
-            { id: 'change_003', field_name: 'company.domain', change_type: 'UPDATE', current_value: 'acmecorp.com', new_value: 'acme-corporation.com' },
-            { id: 'change_004', field_name: 'contact.phone', change_type: 'ADD', current_value: null, new_value: '+1 (555) 987-6543' },
-            { id: 'change_005', field_name: 'contact.secondary_email', change_type: 'DELETE', current_value: 'old@deprecated.com', new_value: null },
-          ],
-        },
-        metadata: {},
-      },
-    };
-  }
-
-  function handleSyncNow() {
-    sync.mutate(undefined, {
-      onSuccess: (data) => {
-        const changes = data?.data?.sync_approval?.changes;
-        let payload = data;
-        if (!changes || changes.length === 0) {
-          const mock = getMockApprovalData();
-          payload = { ...data, data: { ...data.data, sync_approval: { ...data.data.sync_approval, ...mock.data.sync_approval } } };
-        }
-        navigate(`/integrations/${id}/sync`, { state: { apiData: payload } });
-      },
-      onError: (err) => {
-        if (err instanceof SyncApiError) {
-          toast.error(`API error ${err.status} — showing preview with mock data.`);
-        } else {
-          toast.error('Could not reach sync service — showing preview with mock data.');
-        }
-        navigate(`/integrations/${id}/sync`, { state: { apiData: getMockApprovalData() } });
-      },
-    });
-  }
 
   return (
     <div className="animate-fade-in">
@@ -103,7 +61,7 @@ export default function IntegrationDetail() {
         </div>
         <Button
           size="lg"
-          onClick={handleSyncNow}
+          onClick={sync.trigger}
           disabled={isSyncing}
           className="bg-text-primary text-white hover:bg-text-primary/90 text-[14px] font-semibold gap-2"
         >
@@ -151,22 +109,10 @@ export default function IntegrationDetail() {
       )}
 
       {isSyncing && (
-        <div className="bg-surface border border-border rounded-lg mb-5 overflow-hidden shadow-sm">
-          <div className="px-5 py-[14px] flex items-center gap-3">
-            <span className="w-[14px] h-[14px] border-2 border-syncing border-t-transparent rounded-full animate-spin-fast flex-shrink-0" />
-            <span className="text-[13px] font-medium text-syncing">
-              {sync.isPending
-                ? 'Fetching sync data from server…'
-                : `Syncing in progress — ${integration.syncProgress ?? 0}% complete`}
-            </span>
-          </div>
-          <div className="h-[3px] bg-border">
-            <div
-              className="h-full bg-syncing transition-all duration-500"
-              style={{ width: sync.isPending ? '40%' : `${integration.syncProgress ?? 0}%` }}
-            />
-          </div>
-        </div>
+        <SyncProgressBanner
+          progress={integration.syncProgress}
+          isPendingFetch={sync.isPending}
+        />
       )}
 
       <div className="flex gap-3 mb-5 flex-wrap">

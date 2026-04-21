@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import type { Integration } from '@/types';
 
 interface IntegrationLogoProps {
@@ -5,7 +6,7 @@ interface IntegrationLogoProps {
   size?: number;
 }
 
-export function IntegrationLogo({ integration, size = 36 }: IntegrationLogoProps) {
+export function IntegrationLogo({ integration, size = 36 }: IntegrationLogoProps): ReactElement {
   const radius = Math.round(size * 0.28);
   const fontSize = Math.round(size * 0.33);
 

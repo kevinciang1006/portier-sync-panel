@@ -1,8 +1,9 @@
+import type { ReactElement } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { useIntegrations } from '@/hooks/useIntegrations';
 
-export function AppLayout() {
+export function AppLayout(): ReactElement {
   const { integrations } = useIntegrations();
 
   return (

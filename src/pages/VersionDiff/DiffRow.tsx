@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import type { VersionDiffEntry, ChangeType } from '@/types';
 
 interface DiffRowProps {
@@ -10,7 +11,7 @@ const CHANGE_TYPE_STYLE: Record<ChangeType, { bg: string; color: string; label: 
   DELETE: { bg: 'bg-error-bg',   color: 'text-error',   label: 'DELETE', prevBg: 'bg-error-bg', newBg: 'bg-bg' },
 };
 
-export function DiffRow({ entry }: DiffRowProps) {
+export function DiffRow({ entry }: DiffRowProps): ReactElement {
   const typeCfg = CHANGE_TYPE_STYLE[entry.changeType] ?? CHANGE_TYPE_STYLE.UPDATE;
 
   return (

@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { History, AlertTriangle, RefreshCw } from 'lucide-react';
@@ -7,7 +8,7 @@ interface QuickActionsProps {
   integration: Integration;
 }
 
-export function QuickActions({ integration }: QuickActionsProps) {
+export function QuickActions({ integration }: QuickActionsProps): ReactElement {
   const navigate = useNavigate();
 
   return (

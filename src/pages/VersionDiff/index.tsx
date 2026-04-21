@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, PlusCircle, Edit2, Trash2, Hash } from 'lucide-react';
 import { StatCard } from '@/components/shared/StatCard';
@@ -6,7 +7,7 @@ import { DiffRow } from './DiffRow';
 import { useIntegrations } from '@/hooks/useIntegrations';
 import { VERSION_DIFF } from '@/data/mock';
 
-export default function VersionDiff() {
+export default function VersionDiff(): ReactElement {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { integrations } = useIntegrations();

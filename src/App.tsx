@@ -1,3 +1,4 @@
+import { type ReactElement, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { IntegrationsContext, useIntegrationsState } from '@/hooks/useIntegrations';
@@ -8,7 +9,7 @@ import ConflictResolution from '@/pages/ConflictResolution';
 import SyncHistory from '@/pages/SyncHistory';
 import VersionDiff from '@/pages/VersionDiff';
 
-function IntegrationsProvider({ children }: { children: React.ReactNode }) {
+function IntegrationsProvider({ children }: { children: ReactNode }): ReactElement {
   const value = useIntegrationsState();
   return (
     <IntegrationsContext.Provider value={value}>
@@ -17,7 +18,7 @@ function IntegrationsProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function App() {
+export default function App(): ReactElement {
   return (
     <IntegrationsProvider>
       <BrowserRouter>

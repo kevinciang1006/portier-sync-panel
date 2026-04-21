@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { type ReactElement, useState, useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useIntegrations } from '@/hooks/useIntegrations';
 import { IntegrationRow } from './IntegrationRow';
@@ -6,7 +6,7 @@ import type { IntegrationStatus } from '@/types';
 
 type FilterTab = 'all' | IntegrationStatus;
 
-export default function IntegrationsList() {
+export default function IntegrationsList(): ReactElement {
   const { integrations } = useIntegrations();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<FilterTab>('all');

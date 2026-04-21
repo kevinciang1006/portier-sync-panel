@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Integration } from '@/types';
 import { StatusBadge } from '@/components/shared/StatusBadge';
@@ -11,7 +11,7 @@ interface IntegrationRowProps {
   isLast: boolean;
 }
 
-export function IntegrationRow({ integration, isLast }: IntegrationRowProps) {
+export function IntegrationRow({ integration, isLast }: IntegrationRowProps): ReactElement {
   const [hovered, setHovered] = useState(false);
   const navigate = useNavigate();
 

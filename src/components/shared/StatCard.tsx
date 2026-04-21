@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
 interface StatCardProps {
@@ -7,7 +8,7 @@ interface StatCardProps {
   subValue?: string;
 }
 
-export function StatCard({ icon: Icon, label, value, subValue }: StatCardProps) {
+export function StatCard({ icon: Icon, label, value, subValue }: StatCardProps): ReactElement {
   return (
     <div className="bg-surface border border-border rounded-lg p-5 shadow-sm flex-1">
       <div className="flex items-center gap-2 mb-3 text-text-muted">

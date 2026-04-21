@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { format } from 'date-fns';
 import { ChevronRight } from 'lucide-react';
@@ -20,7 +21,7 @@ const SOURCE_STYLES: Record<HistorySource, { bg: string; color: string; border: 
   api:      { bg: 'bg-conflict-bg', color: 'text-conflict', border: 'border-conflict-border' },
 };
 
-export function HistoryRow({ entry, isLatest, expanded, onToggle }: HistoryRowProps) {
+export function HistoryRow({ entry, isLatest, expanded, onToggle }: HistoryRowProps): ReactElement {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const srcCfg = SOURCE_STYLES[entry.source] ?? SOURCE_STYLES.system;

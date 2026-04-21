@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { IntegrationLogo } from '@/components/shared/IntegrationLogo';
@@ -6,7 +6,7 @@ import { HistoryRow } from './HistoryRow';
 import { useIntegrations } from '@/hooks/useIntegrations';
 import { SYNC_HISTORY } from '@/data/mock';
 
-export default function SyncHistory() {
+export default function SyncHistory(): ReactElement {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { integrations } = useIntegrations();
@@ -25,7 +25,7 @@ export default function SyncHistory() {
     );
   }
 
-  function toggleExpand(entryId: string) {
+  function toggleExpand(entryId: string): void {
     setExpanded(prev => {
       const next = new Set(prev);
       next.has(entryId) ? next.delete(entryId) : next.add(entryId);

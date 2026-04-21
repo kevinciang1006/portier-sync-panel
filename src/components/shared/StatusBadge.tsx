@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import type { IntegrationStatus } from '@/types';
 import { cn } from '@/lib/utils';
 
@@ -13,7 +14,7 @@ const STATUS_CONFIG: Record<IntegrationStatus, { label: string; dot: string; bg:
   error:    { label: 'Error',    dot: 'bg-error',    bg: 'bg-error-bg',    border: 'border-error-border',    text: 'text-error' },
 };
 
-export function StatusBadge({ status, size = 'md' }: StatusBadgeProps) {
+export function StatusBadge({ status, size = 'md' }: StatusBadgeProps): ReactElement {
   const cfg = STATUS_CONFIG[status];
   const isSyncing = status === 'syncing';
 
