@@ -1,0 +1,70 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: ['class'],
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        bg: '#f4f3f0',
+        surface: '#ffffff',
+        'surface-raised': '#fdfcfa',
+        border: '#e4e2dc',
+        'border-subtle': '#eeede9',
+        'text-primary': '#1a1916',
+        'text-secondary': '#615f58',
+        'text-muted': '#9b9990',
+        sidebar: '#16151a',
+        'sidebar-text': '#e2e0db',
+        'sidebar-muted': '#7a7875',
+        'sidebar-hover': '#22202a',
+        'sidebar-active': '#2a2835',
+        accent: '#5b4fff',
+        'accent-light': '#ede9ff',
+        synced: '#16a34a',
+        'synced-bg': '#f0fdf4',
+        'synced-border': '#bbf7d0',
+        syncing: '#2563eb',
+        'syncing-bg': '#eff6ff',
+        'syncing-border': '#bfdbfe',
+        conflict: '#d97706',
+        'conflict-bg': '#fffbeb',
+        'conflict-border': '#fde68a',
+        error: '#dc2626',
+        'error-bg': '#fef2f2',
+        'error-border': '#fecaca',
+      },
+      fontFamily: {
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"DM Mono"', 'monospace'],
+      },
+      borderRadius: {
+        sm: '6px',
+        md: '10px',
+        lg: '14px',
+        xl: '18px',
+      },
+      boxShadow: {
+        sm: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+        md: '0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04)',
+        lg: '0 12px 32px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06)',
+      },
+      keyframes: {
+        fadeIn: {
+          from: { opacity: '0', transform: 'translateY(4px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        syncDot: {
+          '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+          '50%': { transform: 'scale(1.5)', opacity: '0.6' },
+        },
+        spinSlow: { to: { transform: 'rotate(360deg)' } },
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.2s ease both',
+        'sync-dot': 'syncDot 1.2s ease-in-out infinite',
+        'spin-fast': 'spinSlow 0.7s linear infinite',
+      },
+    },
+  },
+  plugins: [],
+};

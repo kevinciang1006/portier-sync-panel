@@ -1,0 +1,168 @@
+import type { Integration, ConflictData, HistoryEntry, VersionDiff } from '@/types';
+
+export const INTEGRATIONS: Integration[] = [
+  {
+    id: 'salesforce',
+    name: 'Salesforce',
+    status: 'synced',
+    lastSynced: '2026-03-02T07:15:00Z',
+    version: 'v2.4.1',
+    totalRecords: 14302,
+    lastSyncDuration: '41s',
+    logoColor: '#00A1E0',
+    logoInitials: 'SF',
+    category: 'CRM',
+    description: 'Customer data, leads and opportunity sync',
+  },
+  {
+    id: 'hubspot',
+    name: 'HubSpot',
+    status: 'conflict',
+    lastSynced: '2026-03-02T07:15:00Z',
+    version: 'v1.8.3',
+    totalRecords: 8921,
+    lastSyncDuration: '32s',
+    logoColor: '#FF7A59',
+    logoInitials: 'HS',
+    category: 'CRM',
+    description: 'Contact and deal pipeline synchronization',
+    conflictCount: 6,
+  },
+  {
+    id: 'stripe',
+    name: 'Stripe',
+    status: 'syncing',
+    lastSynced: '2026-03-02T09:00:00Z',
+    version: 'v3.1.0',
+    totalRecords: 5642,
+    lastSyncDuration: '28s',
+    logoColor: '#635BFF',
+    logoInitials: 'ST',
+    category: 'Payments',
+    description: 'Payment and subscription data sync',
+    syncProgress: 62,
+  },
+  {
+    id: 'slack',
+    name: 'Slack',
+    status: 'synced',
+    lastSynced: '2026-03-02T06:45:00Z',
+    version: 'v1.2.5',
+    totalRecords: 2108,
+    lastSyncDuration: '12s',
+    logoColor: '#4A154B',
+    logoInitials: 'SL',
+    category: 'Messaging',
+    description: 'Team channel and user directory sync',
+  },
+  {
+    id: 'zendesk',
+    name: 'Zendesk',
+    status: 'error',
+    lastSynced: '2026-03-01T16:20:00Z',
+    version: 'v2.0.8',
+    totalRecords: 9834,
+    lastSyncDuration: '52s',
+    logoColor: '#03363D',
+    logoInitials: 'ZD',
+    category: 'Support',
+    description: 'Ticket and customer support data sync',
+    errorMessage: 'Authentication token expired. Please re-authorize.',
+    errorCode: '401',
+  },
+  {
+    id: 'intercom',
+    name: 'Intercom',
+    status: 'synced',
+    lastSynced: '2026-03-02T05:30:00Z',
+    version: 'v1.5.2',
+    totalRecords: 3441,
+    lastSyncDuration: '19s',
+    logoColor: '#1F8DED',
+    logoInitials: 'IC',
+    category: 'Messaging',
+    description: 'User messaging and event tracking sync',
+  },
+];
+
+export const SYNC_HISTORY: Record<string, HistoryEntry[]> = {
+  salesforce: [
+    { id: 's1', timestamp: '2026-03-02T07:15:00Z', source: 'system', version: 'v2.4.1', summary: 'Scheduled sync completed', details: 'Updated 312 records across leads and opportunities', recordsAffected: 312, status: 'synced' },
+    { id: 's2', timestamp: '2026-03-01T19:00:00Z', source: 'manual', version: 'v2.4.0', summary: 'Manual sync triggered', details: 'Triggered by admin@company.com — refreshed contact data', recordsAffected: 88, status: 'synced' },
+    { id: 's3', timestamp: '2026-03-01T07:00:00Z', source: 'system', version: 'v2.3.9', summary: 'Scheduled sync completed', details: 'No significant changes detected, 4 minor field updates', recordsAffected: 4, status: 'synced' },
+    { id: 's4', timestamp: '2026-02-28T18:30:00Z', source: 'api', version: 'v2.3.8', summary: 'API-triggered bulk import', details: 'Imported 1,240 new lead records from campaign export', recordsAffected: 1240, status: 'synced' },
+  ],
+  hubspot: [
+    { id: 'h1', timestamp: '2026-03-02T07:15:00Z', source: 'external', version: 'v1.8.3', summary: 'Sync conflict detected', details: 'Field mismatch in contact records across 2 entities', recordsAffected: 2, status: 'conflict' },
+    { id: 'h2', timestamp: '2026-03-02T03:16:00Z', source: 'system', version: 'v1.8.2', summary: 'Automatic sync completed', details: 'Updated 145 records across users and profiles', recordsAffected: 145, status: 'synced' },
+    { id: 'h3', timestamp: '2026-03-01T22:00:00Z', source: 'manual', version: 'v1.8.1', summary: 'Manual sync triggered', details: 'Updated 89 records — triggered by admin@company.com', recordsAffected: 89, status: 'synced' },
+    { id: 'h4', timestamp: '2026-03-01T14:30:00Z', source: 'api', version: 'v1.8.0', summary: 'API-triggered sync', details: 'Schema migration applied, 302 records updated', recordsAffected: 302, status: 'synced' },
+    { id: 'h5', timestamp: '2026-03-01T09:00:00Z', source: 'system', version: 'v1.7.9', summary: 'Scheduled sync completed', details: 'No changes detected', recordsAffected: 0, status: 'synced' },
+  ],
+  stripe: [
+    { id: 'st1', timestamp: '2026-03-02T09:00:00Z', source: 'system', version: 'v3.1.0', summary: 'Sync in progress', details: 'Syncing payment and subscription records — 62% complete', recordsAffected: 0, status: 'syncing' },
+    { id: 'st2', timestamp: '2026-03-01T21:00:00Z', source: 'system', version: 'v3.0.9', summary: 'Scheduled sync completed', details: 'Updated 74 subscription records, 12 new customers added', recordsAffected: 86, status: 'synced' },
+    { id: 'st3', timestamp: '2026-03-01T09:00:00Z', source: 'api', version: 'v3.0.8', summary: 'Webhook-triggered sync', details: 'Payment event received — updated 3 invoice records', recordsAffected: 3, status: 'synced' },
+    { id: 'st4', timestamp: '2026-02-28T15:00:00Z', source: 'manual', version: 'v3.0.7', summary: 'Manual reconciliation sync', details: 'Forced reconcile after pricing update — 230 records refreshed', recordsAffected: 230, status: 'synced' },
+  ],
+  slack: [
+    { id: 'sl1', timestamp: '2026-03-02T06:45:00Z', source: 'system', version: 'v1.2.5', summary: 'Directory sync completed', details: 'Synced 18 new workspace members, removed 2 deprovisioned users', recordsAffected: 20, status: 'synced' },
+    { id: 'sl2', timestamp: '2026-03-01T06:45:00Z', source: 'system', version: 'v1.2.4', summary: 'Scheduled sync completed', details: 'No membership changes detected, channel list refreshed', recordsAffected: 0, status: 'synced' },
+    { id: 'sl3', timestamp: '2026-02-28T14:00:00Z', source: 'api', version: 'v1.2.3', summary: 'SCIM provisioning sync', details: 'Provisioned 5 new users via SCIM API endpoint', recordsAffected: 5, status: 'synced' },
+  ],
+  zendesk: [
+    { id: 'z1', timestamp: '2026-03-01T16:20:00Z', source: 'system', version: 'v2.0.8', summary: 'Sync failed — auth error', details: 'OAuth token expired. Re-authorization required to resume syncing.', recordsAffected: 0, status: 'error' },
+    { id: 'z2', timestamp: '2026-03-01T04:00:00Z', source: 'system', version: 'v2.0.7', summary: 'Scheduled sync completed', details: 'Updated 156 ticket records and 32 user profiles', recordsAffected: 188, status: 'synced' },
+    { id: 'z3', timestamp: '2026-02-28T04:00:00Z', source: 'system', version: 'v2.0.6', summary: 'Scheduled sync completed', details: 'Synced 89 new tickets from support queue', recordsAffected: 89, status: 'synced' },
+    { id: 'z4', timestamp: '2026-02-27T16:00:00Z', source: 'manual', version: 'v2.0.5', summary: 'Manual sync — bulk ticket import', details: 'Imported 402 archived tickets from legacy system', recordsAffected: 402, status: 'synced' },
+  ],
+  intercom: [
+    { id: 'i1', timestamp: '2026-03-02T05:30:00Z', source: 'system', version: 'v1.5.2', summary: 'Event sync completed', details: 'Synced 94 user events and 11 new conversation threads', recordsAffected: 105, status: 'synced' },
+    { id: 'i2', timestamp: '2026-03-01T05:30:00Z', source: 'system', version: 'v1.5.1', summary: 'Scheduled sync completed', details: 'Updated user attributes for 38 active contacts', recordsAffected: 38, status: 'synced' },
+    { id: 'i3', timestamp: '2026-02-28T12:00:00Z', source: 'api', version: 'v1.5.0', summary: 'Webhook event sync', details: 'Conversation closed events triggered sync for 7 users', recordsAffected: 7, status: 'synced' },
+  ],
+};
+
+export const CONFLICTS: Record<string, ConflictData> = {
+  hubspot: {
+    integrationId: 'hubspot',
+    totalConflicts: 6,
+    records: [
+      {
+        id: 'USER-001',
+        type: 'User',
+        conflictCount: 3,
+        fields: [
+          { id: 'f1', fieldName: 'Username', localValue: 'jsmith', externalValue: 'john.smith', selected: 'external' },
+          { id: 'f2', fieldName: 'Email', localValue: 'john.smith@company.com', externalValue: 'j.smith@newdomain.com', selected: 'local' },
+          { id: 'f3', fieldName: 'CompanyID', localValue: 'COMP-456', externalValue: 'COMP-789', selected: 'external' },
+        ],
+      },
+      {
+        id: 'PROF-001',
+        type: 'Profile',
+        conflictCount: 3,
+        fields: [
+          { id: 'f4', fieldName: 'Name', localValue: 'John Smith', externalValue: 'John A. Smith', selected: 'external' },
+          { id: 'f5', fieldName: 'Profile Picture', localValue: 'https://example.com/avatar1.jpg', externalValue: 'https://example.com/avatar2.jpg', isUrl: true, selected: 'external' },
+          { id: 'f6', fieldName: 'Configuration', localValue: '{"theme": "dark", "notifications": true}', externalValue: '{"theme": "light", "notifications": false}', isCode: true, selected: 'local' },
+        ],
+      },
+    ],
+  },
+};
+
+export const VERSION_DIFF: VersionDiff = {
+  fromVersion: 'v1.8.3',
+  toVersion: 'v1.8.4',
+  added: 8,
+  updated: 145,
+  deleted: 2,
+  totalChanges: 155,
+  changes: [
+    { id: 'COM-101', entityType: 'Company', fieldName: 'Company Domain', changeType: 'UPDATE', previousValue: 'acmecorp.com', newValue: 'acme-corporation.com' },
+    { id: 'CON-234', entityType: 'Contact', fieldName: 'Contact Phone', changeType: 'UPDATE', previousValue: '+1 (555) 123-4567', newValue: '+1 (555) 987-6543' },
+    { id: 'CON-235', entityType: 'Contact', fieldName: 'Contact Email', changeType: 'ADD', previousValue: null, newValue: 'sarah.chen@acme-corporation.com' },
+    { id: 'COM-089', entityType: 'Company', fieldName: 'Industry', changeType: 'DELETE', previousValue: 'Software', newValue: null },
+  ],
+};
